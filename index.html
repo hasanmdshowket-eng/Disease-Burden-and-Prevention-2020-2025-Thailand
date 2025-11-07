@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thailand's Health Landscape 2020-2025</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f4f7f6;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 640px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <header class="bg-white shadow-md sticky top-0 z-10">
+        <div class="container mx-auto px-6 py-4">
+            <h1 class="text-3xl font-bold text-[#00B6C0]">Thailand's Health Landscape 2020-2025</h1>
+            <p class="text-lg text-gray-600">An analysis of the main causes of illness and death among the Thai people.</p>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-3">The Shifting Burden: A Nation's Health Profile</h2>
+                <p class="text-gray-700 mb-4">
+                    Thailand, like many developing nations, has undergone a significant health transition. While communicable diseases remain a concern, the primary burden of illness and death has decisively shifted to Non-Communicable Diseases (NCDs), driven by lifestyle changes, an aging population, and environmental factors.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+                    <div class="md:col-span-1 bg-[#B450C0] text-white p-6 rounded-lg shadow-lg text-center h-full flex flex-col justify-center">
+                        <h3 class="text-6xl font-extrabold">~77%</h3>
+                        <p class="text-xl font-semibold mt-2">of all deaths in Thailand are due to Non-Communicable Diseases (NCDs).</p>
+                    </div>
+                    <div class="md:col-span-2">
+                        <h3 class="text-xl font-semibold text-center mb-2">Proportion of Deaths by Cause (2023 Est.)</h3>
+                        <div class="chart-container" style="max-width: 450px; height: 300px; max-height: 350px;">
+                            <canvas id="ncdPieChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-3">The NCD Epidemic: Thailand's "Big 4"</h2>
+                <p class="text-gray-700 mb-6">
+                    Four major Non-Communicable Diseases are the principal drivers of mortality in Thailand. This section explores the data behind cancer, cardiovascular disease, and diabetes, which place a heavy strain on the nation's public health system.
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="border border-gray-200 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold text-[#FF6080] mb-2">1. Cancer: The Leading Cause of Death</h3>
+                        <p class="text-gray-600 text-sm mb-4">Cancer remains the top cause of death, with approximately 130,000-140,000 new cases diagnosed annually. Liver and bile duct cancer are particularly prevalent, often linked to regional factors.</p>
+                        <div class="chart-container">
+                            <canvas id="cancerBarChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="border border-gray-200 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold text-[#00B6C0] mb-2">2. Cardiovascular Disease</h3>
+                        <p class="text-gray-600 text-sm mb-4">Heart disease and stroke are the second-leading cause of death. High blood pressure (hypertension), a primary risk factor, affects an estimated 1 in 4 Thai adults.</p>
+                        <div class="chart-container" style="max-width: 450px; height: 300px; max-height: 350px;">
+                            <canvas id="cardioDonutChart"></canvas>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-2 border border-gray-200 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold text-[#B450C0] mb-2">3. Diabetes: A Growing Challenge</h3>
+                        <p class="text-gray-600 text-sm mb-4">The prevalence of diabetes has steadily increased, affecting over 5 million adults. This condition is a major contributor to complications like kidney failure and cardiovascular disease.</p>
+                        <div class="chart-container" style="max-width: 800px;">
+                            <canvas id="diabetesLineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-3">Communicable Disease Watchlist</h2>
+                <p class="text-gray-700 mb-6">
+                    Despite the rise of NCDs, communicable diseases require constant vigilance. The 2020-2025 period was defined by COVID-19, while endemic diseases like Dengue and long-term challenges like HIV persist.
+                </p>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+                    <div class="bg-[#FF8040] text-white p-6 rounded-lg shadow-lg flex flex-col justify-center text-center">
+                        <h3 class="text-2xl font-bold mb-2">COVID-19 Pandemic</h3>
+                        <p class="text-lg">The 2020-2023 period was dominated by the pandemic, resulting in over 4.7 million cumulative reported cases and over 34,000 deaths in Thailand, reshaping public health priorities.</p>
+                    </div>
+
+                    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded-lg">
+                        <h3 class="font-bold">A Note on Avian Influenza (Bird Flu)</h3>
+                        <p class="text-sm">While the source material lists Avian Flu, it is not a primary cause of illness or death in Thailand for the 2020-2025 period. The last human case was reported in 2006. Public health vigilance remains, but diseases like Dengue and TB pose a more current threat.</p>
+                    </div>
+
+                    <div class="border border-gray-200 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold text-[#00B6C0] mb-2">HIV/AIDS: Striving for 95-95-95</h3>
+                        <p class="text-gray-600 text-sm mb-4">Thailand has made huge strides, aiming for the "95-95-95" target. While awareness is high, gaps in treatment linkage and viral suppression for all patients remain key challenges.</p>
+                        <div class="chart-container">
+                            <canvas id="hivBarChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-200 p-4 rounded-lg">
+                        <h3 class="text-xl font-semibold text-[#FF8040] mb-2">Dengue Fever: Cyclical Outbreaks</h3>
+                        <p class="text-gray-600 text-sm mb-4">Dengue remains a major endemic disease, characterized by severe outbreaks every few years. 2023 saw a significant surge in cases compared to the lows of 2021-2022.</p>
+                        <div class="chart-container">
+                            <canvas id="dengueLineChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 bg-white rounded-lg shadow-lg p-6">
+                <h2 class="text-2xl font-bold text-gray-900 mb-3">Proposing Guidelines for Prevention</h2>
+                <p class="text-gray-700 mb-6">
+                    Knowledge is the first step to prevention. Reducing the risks of both NCDs and communicable diseases involves a combination of personal lifestyle choices and public health measures.
+                </p>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h3 class="text-xl font-semibold bg-[#B450C0] text-white p-3 rounded-t-lg">Preventing Non-Communicable Diseases (NCDs)</h3>
+                        <ul class="list-none p-4 space-y-3 border-b border-x border-gray-200 rounded-b-lg">
+                            <li class="flex items-start"><span class="mr-2 text-xl">🍎</span> <strong>Healthy Diet:</strong> Reduce salt, sugar, and unhealthy fats. Emphasize fruits, vegetables, and whole grains.</li>
+                            <li class="flex items-start"><span class="mr-2 text-xl">🏃</span> <strong>Physical Activity:</strong> Aim for at least 150 minutes of moderate exercise per week.</li>
+                            <li class="flex items-start"><span class="mr-2 text-xl">🚭</span> <strong>Avoid Vices:</strong> Stop smoking and reduce or avoid alcohol consumption.</li>
+                            <li class="flex items-start"><span class="mr-2 text-xl">🩺</span> <strong>Regular Check-ups:</strong> Monitor blood pressure, blood sugar, and cholesterol levels annually.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-semibold bg-[#FF8040] text-white p-3 rounded-t-lg">Preventing Communicable Diseases</h3>
+                        <ul class="list-none p-4 space-y-3 border-b border-x border-gray-200 rounded-b-lg">
+                            <li class="flex items-start"><span class="mr-2 text-xl">💉</span> <strong>Vaccination:</strong> Stay up-to-date with all recommended vaccines, including flu and COVID-19.</li>
+                            <li class="flex items-start"><span class="mr-2 text-xl">🧼</span> <strong>Hygiene:</strong> Wash hands frequently with soap and water.</li>
+                            <li class="flex items-start"><span class="mr-2 text-xl">❤️</span> <strong>Safe Practices:</strong> Practice safe sex to prevent STDs like HIV.</li>
+                            <li class="flex items-start"><span class="mr-2 text-xl">🦟</span> <strong>Vector Control:</strong> Eliminate stagnant water to prevent mosquito breeding (for Dengue).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="text-center p-6 text-gray-500 text-sm">
+        <p>This infographic is based on synthesized data from the Thai Ministry of Public Health, the World Health Organization, and national health statistical reports (2020-2025).</p>
+        <p>&copy; 2025 Health Data Visualization. All rights reserved.</p>
+    </footer>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+
+            const palette = {
+                teal: '#00B6C0',
+                orange: '#FF8040',
+                purple: '#B450C0',
+                pink: '#FF6080',
+                yellow: '#FFC000',
+                lightGray: '#E0E0E0'
+            };
+
+            const tooltipTitleCallback = (tooltipItems) => {
+                const item = tooltipItems[0];
+                if (!item) return '';
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            };
+
+            const commonTooltipOptions = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        },
+                        bodyFont: {
+                            family: 'Inter'
+                        },
+                        titleFont: {
+                            family: 'Inter'
+                        }
+                    },
+                    legend: {
+                        labels: {
+                            font: {
+                                family: 'Inter'
+                            }
+                        }
+                    }
+                }
+            };
+
+            const commonChartOptions = (options) => {
+                const baseOptions = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: {
+                            callbacks: {
+                                title: tooltipTitleCallback
+                            },
+                            bodyFont: { family: 'Inter' },
+                            titleFont: { family: 'Inter' }
+                        },
+                        legend: {
+                            labels: {
+                                font: { family: 'Inter' }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            ticks: { font: { family: 'Inter' } },
+                            grid: { color: '#eee' }
+                        },
+                        x: {
+                            ticks: { font: { family: 'Inter' } },
+                            grid: { color: '#eee' }
+                        }
+                    }
+                };
+                return Object.assign({}, baseOptions, options);
+            };
+
+            const ncdPieCtx = document.getElementById('ncdPieChart');
+            if (ncdPieCtx) {
+                new Chart(ncdPieCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Non-Communicable (NCDs)', 'Communicable, Maternal, Nutritional'],
+                        datasets: [{
+                            data: [77, 23],
+                            backgroundColor: [palette.purple, palette.lightGray],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: commonChartOptions({ plugins: commonTooltipOptions.plugins, scales: {} })
+                });
+            }
+
+            const cancerBarCtx = document.getElementById('cancerBarChart');
+            if (cancerBarCtx) {
+                new Chart(cancerBarCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: [['Liver & Bile', 'Duct'], 'Lung', 'Breast', ['Colorectal', 'Cancer'], 'Cervical'],
+                        datasets: [{
+                            label: 'New Cases per Year (Approx.)',
+                            data: [28000, 24000, 22000, 18000, 10000],
+                            backgroundColor: palette.pink,
+                            borderColor: palette.pink,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: commonChartOptions({ 
+                        indexAxis: 'y',
+                        scales: {
+                            x: { beginAtZero: true },
+                            y: { ticks: { font: { family: 'Inter', size: 10 } } }
+                        }
+                    })
+                });
+            }
+
+            const cardioDonutCtx = document.getElementById('cardioDonutChart');
+            if (cardioDonutCtx) {
+                new Chart(cardioDonutCtx.getContext('2d'), {
+                    type: 'doughnut',
+                    data: {
+                        labels: [['Ischemic Heart', 'Disease'], 'Stroke (Cerebrovascular)', 'Hypertensive Heart Disease'],
+                        datasets: [{
+                            data: [45, 40, 15],
+                            backgroundColor: [palette.teal, palette.orange, palette.lightGray],
+                            hoverOffset: 4
+                        }]
+                    },
+                    options: commonChartOptions({ plugins: commonTooltipOptions.plugins, scales: {} })
+                });
+            }
+
+            const diabetesLineCtx = document.getElementById('diabetesLineChart');
+            if (diabetesLineCtx) {
+                new Chart(diabetesLineCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['2020', '2021', '2022', '2023', '2024 (Est.)', '2025 (Proj.)'],
+                        datasets: [{
+                            label: 'Adults with Diabetes (Millions)',
+                            data: [5.0, 5.2, 5.4, 5.5, 5.7, 5.9],
+                            borderColor: palette.purple,
+                            backgroundColor: 'rgba(180, 80, 192, 0.1)',
+                            fill: true,
+                            tension: 0.1
+                        }]
+                    },
+                    options: commonChartOptions({ scales: { y: { beginAtZero: false } } })
+                });
+            }
+
+            const hivBarCtx = document.getElementById('hivBarChart');
+            if (hivBarCtx) {
+                new Chart(hivBarCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: [['Know', 'Status'], ['On', 'Treatment'], ['Virally', 'Suppressed']],
+                        datasets: [{
+                            label: 'Goal (%)',
+                            data: [95, 95, 95],
+                            backgroundColor: palette.lightGray,
+                        }, {
+                            label: 'Actual (2024 Est. %)',
+                            data: [94, 88, 84],
+                            backgroundColor: palette.teal,
+                        }]
+                    },
+                    options: commonChartOptions({ 
+                        scales: { 
+                            y: { beginAtZero: true, max: 100, ticks: { callback: (value) => value + '%' } } 
+                        } 
+                    })
+                });
+            }
+
+            const dengueLineCtx = document.getElementById('dengueLineChart');
+            if (dengueLineCtx) {
+                new Chart(dengueLineCtx.getContext('2d'), {
+                    type: 'line',
+                    data: {
+                        labels: ['2020', '2021', '2022', '2023', '2024 (Est.)'],
+                        datasets: [{
+                            label: 'Reported Dengue Cases',
+                            data: [71200, 10500, 45100, 156000, 80000],
+                            borderColor: palette.orange,
+                            backgroundColor: 'rgba(255, 128, 64, 0.1)',
+                            fill: true,
+                            tension: 0.1
+                        }]
+                    },
+                    options: commonChartOptions({ scales: { y: { beginAtZero: true } } })
+                });
+            }
+
+        });
+    </script>
+
+</body>
+</html>
